@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cupcakexe.gg | PC Toplama, Ekipman &amp; Darboğaz Merkezi</title>
+
+  <!-- Sosyal Medya Link Önizleme (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Cupcakexe.gg" />
+  <meta property="og:title" content="Cupcakexe.gg | PC Toplama, Ekipman &amp; Darboğaz Merkezi" />
+  <meta property="og:description" content="60Hz-540Hz monitörler, geniş ekipman vitrini, liste kopyalama, dış satıcı yönlendirme ve Plus üyelik." />
+  <meta property="og:url" content="https://cupcakexe.gg/" />
+  <meta property="og:image" content="https://cupcakexe.gg/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cupcakexe.gg | PC Toplama &amp; Ekipman" />
+  <meta name="twitter:description" content="Kasa içi donanım, mega ekipman vitrini ve darboğaz/PSU analizi." />
+  <meta name="twitter:image" content="https://cupcakexe.gg/og-cover.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            bg: {
+              DEFAULT: '#0a0a0c',
+              surface: '#121216',
+              elevated: '#18181f',
+            },
+            accent: {
+              DEFAULT: '#7c3aed',
+              hover: '#6d28d9',
+              lime: '#a3e635',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0c; }
+    ::-webkit-scrollbar-thumb { background: #272730; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7c3aed; }
+    .hero-glow { background: radial-gradient(circle at 70% 50%, rgba(124, 58, 237, 0.18) 0%, rgba(10, 10, 12, 0) 60%); }
+    .grid-pattern {
+      background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+  </style>
+</head>
+<body class="bg-bg text-zinc-100 font-sans antialiased selection:bg-accent selection:text-white overflow-x-hidden">
+
+  <!-- Üst Duyuru Bandı -->
+  <div class="bg-accent text-white text-xs font-medium py-2 px-4 text-center tracking-wide relative z-50">
+    <p class="flex items-center justify-center gap-2">
+      <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+      <span><strong>Cupcakexe.gg</strong> • Satış dış satıcılarda yapılır; Plus üyelik <strong>79 TL/ay</strong>.</span>
+    </p>
+  </div>
+
+  <!-- Üst Navigasyon -->
+  <header class="sticky top-0 z-40 bg-bg/85 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 text-zinc-300 hover:text-white">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-8 h-8 rounded bg-white flex items-center justify-center transform group-hover:rotate-6 transition-transform">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-bg" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 20H7.5L12 11.5L16.5 20H22L12 2Z"/>
+              <path d="M12 14.5L9.5 20H14.5L12 14.5Z" fill="#7c3aed"/>
+            </svg>
+          </div>
+          <span class="font-display font-bold text-xl tracking-wider text-white">CUPCAKEXE<span class="text-accent">.GG</span></span>
+          <span id="plusBadge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">PLUS AKTİF</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-zinc-400">
+          <a href="#mega-catalog" onclick="setCategory('all')" class="hover:text-white transition-colors">Tümü</a>
+          <a href="#mega-catalog" onclick="setCategory('Mouse')" class="hover:text-white transition-colors">Mouse</a>
+          <a href="#mega-catalog" onclick="setCategory('Klavye')" class="hover:text-white transition-colors">Klavye</a>
+          <a href="#mega-catalog" onclick="setCategory('Kulaklık')" class="hover:text-white transition-colors">Kulaklık &amp; IEM</a>
+          <a href="#mega-catalog" onclick="setCategory('Mousepad')" class="hover:text-white transition-colors">Mousepad</a>
+          <a href="#mega-catalog" onclick="setCategory('Monitör')" class="hover:text-white transition-colors">Monitör</a>
+          <a href="#mega-catalog" onclick="setCategory('Aksesuar')" class="hover:text-white transition-colors">Aksesuar</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="authBtn" onclick="openAuthModal()" class="px-3 py-2 rounded-lg bg-bg-surface border border-zinc-800 hover:border-zinc-600 text-xs font-semibold text-zinc-200">
+            Giriş / Kayıt
+          </button>
+          <button onclick="openPlusModal()" class="hidden sm:inline-flex px-3 py-2 rounded-lg bg-accent/20 border border-accent/50 hover:bg-accent/30 text-xs font-bold text-violet-200">
+            Plus 79 TL
+          </button>
+          <button id="cartOpenBtn" class="relative p-2.5 text-zinc-200 hover:text-white bg-bg-surface border border-zinc-800 rounded-lg">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span id="cartBadge" class="absolute -top-1.5 -right-1.5 bg-accent text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-bg">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobil Menü -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-zinc-800 bg-bg-surface px-4 py-4 space-y-2 text-sm">
+      <a href="#mega-catalog" onclick="setCategory('all'); toggleMobileMenu();" class="block py-1.5 text-zinc-300 hover:text-white">Tümü</a>
+      <a href="#mega-catalog" onclick="setCategory('Mouse'); toggleMobileMenu();" class="block py-1.5 text-zinc-300 hover:text-white">Mouse</a>
+      <a href="#mega-catalog" onclick="setCategory('Klavye'); toggleMobileMenu();" class="block py-1.5 text-zinc-300 hover:text-white">Klavye</a>
+      <a href="#mega-catalog" onclick="setCategory('Kulaklık'); toggleMobileMenu();" class="block py-1.5 text-zinc-300 hover:text-white">Kulaklık &amp; IEM</a>
+      <a href="#mega-catalog" onclick="setCategory('Mousepad'); toggleMobileMenu();" class="block py-1.5 text-zinc-300 hover:text-white">Mousepad</a>
+      <a href="#mega-catalog" onclick="setCategory('Monitör'); toggleMobileMenu();" class="block py-1.5 text-zinc-300 hover:text-white">Monitör</a>
+      <a href="#mega-catalog" onclick="setCategory('Aksesuar'); toggleMobileMenu();" class="block py-1.5 text-zinc-300 hover:text-white">Aksesuar</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-zinc-800/70 grid-pattern">
+    <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-700/80 text-xs font-medium text-zinc-300">
+            <span class="w-2 h-2 rounded-full bg-accent-lime animate-pulse"></span>
+            <span>PC TOPLAMA &amp; EKİPMAN VİTRİNİ</span>
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+            SETUP'INI KUR, <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-300 to-accent">SATICIYA</span> GEÇ.
+          </h1>
+          <p class="text-zinc-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0">
+            60Hz–540Hz monitörler, Hall Effect klavyeler, ultra hafif mouselar, IEM kulaklıklar ve cam mousepadler tek katalogda. Listeni topla, kopyala ve dış satıcılarda karşılaştır.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="#mega-catalog" class="w-full sm:w-auto px-7 py-3.5 rounded-lg bg-white text-bg font-bold text-sm hover:bg-zinc-200 transition-colors">
+              KATALOĞU AÇ
+            </a>
+            <button onclick="openCart()" class="w-full sm:w-auto px-7 py-3.5 rounded-lg bg-bg-surface border border-zinc-700 text-white font-semibold text-sm hover:border-accent transition-colors">
+              LİSTEMİ GÖR
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-bg-surface border border-zinc-800 p-5 space-y-4">
+            <div class="flex items-center justify-between text-xs text-zinc-400">
+              <span>Hızlı Kasa &amp; Darboğaz Notu</span>
+              <span class="text-emerald-400 font-semibold">TR Referans</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-bg border border-zinc-800">
+                <p class="text-zinc-500">Monitör Bandı</p>
+                <p class="text-white font-bold text-sm mt-0.5">60Hz – 540Hz</p>
+              </div>
+              <div class="p-3 rounded-xl bg-bg border border-zinc-800">
+                <p class="text-zinc-500">Katalog Havuzu</p>
+                <p id="catalogCountText" class="text-white font-bold text-sm mt-0.5">40+ Model</p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-bg/80 border border-zinc-800/90 text-xs text-zinc-300 leading-relaxed">
+              İpucu: Kartlardaki <strong>Listeye Ekle</strong> ile kendi setup listeni oluşturup sağ çekmeceden <strong>Akakçe</strong> aramalarını tek seferde açabilirsin.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mega Ekipman Kataloğu -->
+  <section id="mega-catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <p class="text-xs font-bold tracking-widest text-accent uppercase">CUPCAKEXE.GG • GENİŞ KATALOG</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Tüm Ekipman &amp; Donanım Havuzu</h2>
+        <p class="text-xs text-zinc-400 mt-1">Fiyatlar tahmini TR referansıdır; kesin fiyat ve stok dış satıcılarda güncellenir.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <input id="megaSearch" type="text" placeholder="Model, marka, Hz, switch ara..."
+          class="px-3.5 py-2 rounded-lg bg-bg-surface border border-zinc-700 text-xs text-white focus:outline-none focus:border-accent" />
+        <select id="megaCat" class="px-3 py-2 rounded-lg bg-bg-surface border border-zinc-700 text-xs text-white">
+          <option value="all">Tüm Kategoriler</option>
+          <option value="Mouse">Mouse</option>
+          <option value="Klavye">Klavye</option>
+          <option value="Kulaklık">Kulaklık &amp; IEM</option>
+          <option value="Mousepad">Mousepad</option>
+          <option value="Monitör">Monitör (60Hz–540Hz)</option>
+          <option value="Aksesuar">Skatez, Grip &amp; Aksesuar</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="megaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800/80 bg-bg py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <p>&copy; 2026 Cupcakexe.gg • Dış satıcı yönlendirme &amp; ekipman vitrini.</p>
+      <div class="flex items-center gap-4">
+        <button onclick="openPlusModal()" class="hover:text-zinc-300">Cupcakexe.gg Plus (79 TL/ay)</button>
+        <span>•</span>
+        <span>Satış dış mağazalarda tamamlanır</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sağ Kayar Liste Çekmecesi -->
+  <aside id="cartDrawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-bg-surface border-l border-zinc-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
+      <div>
+        <h3 class="font-display font-bold text-white text-base">Seçili Ekipman Listem</h3>
+        <p class="text-xs text-zinc-400">Listeyi kopyala veya satıcıya geç</p>
+      </div>
+      <button id="cartCloseBtn" class="p-2 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800/70">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3 text-sm"></div>
+    <div class="p-5 border-t border-zinc-800 space-y-2.5 bg-bg/60">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-zinc-400">Tahmini Toplam</span>
+        <span id="cartTotal" class="font-display font-bold text-white text-lg">0 TL</span>
+      </div>
+      <button onclick="copyCartList()" class="w-full py-2.5 rounded-lg bg-white text-bg font-bold text-xs hover:bg-zinc-200">
+        LİSTEYİ KOPYALA
+      </button>
+      <button onclick="openSelectedShops()" class="w-full py-2.5 rounded-lg bg-accent text-white font-bold text-xs hover:bg-accent-hover">
+        SATICIYA GİT (AKAKÇE)
+      </button>
+    </div>
+  </aside>
+  <div id="cartBackdrop" onclick="closeCart()" class="fixed inset-0 z-40 bg-black/65 hidden"></div>
+
+  <!-- Plus Üyelik Modalı -->
+  <div id="plusModal" onclick="if(event.target.id==='plusModal') closePlusModal()" class="fixed inset-0 z-50 bg-black/75 hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-bg-surface border border-zinc-700 p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-white text-lg">Cupcakexe.gg Plus • 79 TL/ay</h3>
+        <button onclick="closePlusModal()" class="text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p id="plusStatusText" class="text-xs text-zinc-400">Durum: Pasif</p>
+      <div class="p-3 rounded-xl bg-bg border border-zinc-800 text-xs text-zinc-300">
+        Canlı tahsilat için <code>PLUS_CHECKOUT_URL</code> alanını abinin ödeme/destek sayfasına bağla. Dönüşte <code>?plus=ok</code> rozeti açar.
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="goPlusCheckout()" class="px-4 py-2.5 rounded-lg bg-accent text-white text-xs font-bold">Ödemeye Git</button>
+        <button onclick="togglePlusLocal()" class="px-4 py-2.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold">Test Durumu Değiştir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Hesap Modalı -->
+  <div id="authModal" onclick="if(event.target.id==='authModal') closeAuthModal()" class="fixed inset-0 z-50 bg-black/75 hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-bg-surface border border-zinc-700 p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-white text-lg">Cupcakexe.gg Hesap</h3>
+        <button onclick="closeAuthModal()" class="text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p id="authStateText" class="text-xs text-zinc-400">Oturum açık değil.</p>
+      <div class="space-y-2.5">
+        <input id="authEmail" type="email" placeholder="E-posta" class="w-full px-3.5 py-2.5 rounded-lg bg-bg border border-zinc-700 text-sm text-white" />
+        <input id="authPass" type="password" placeholder="Şifre (en az 6 karakter)" class="w-full px-3.5 py-2.5 rounded-lg bg-bg border border-zinc-700 text-sm text-white" />
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="loginUser()" class="px-4 py-2.5 rounded-lg bg-accent text-white text-xs font-bold">Giriş Yap</button>
+        <button onclick="registerUser()" class="px-4 py-2.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold">Kayıt Ol</button>
+        <button onclick="logoutUser()" class="px-4 py-2.5 rounded-lg bg-zinc-800 text-zinc-200 text-xs font-semibold">Çıkış</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-bg-elevated border border-accent/60 text-white text-xs font-medium shadow-xl hidden"></div>
+
+  <script>
+    const PLUS_CHECKOUT_URL = "https://example.com/cupcakexe-plus";
+
+    const MEGA_GEAR = [
+      { id: 1, name: "Logitech G305 Lightspeed", cat: "Mouse", spec: "Kablosuz • 99g", price: 1525 },
+      { id: 2, name: "SteelSeries Rival 3 Gen 2", cat: "Mouse", spec: "Kablolu • Giriş", price: 1500 },
+      { id: 3, name: "SteelSeries Rival 3 Wireless", cat: "Mouse", spec: "Kablosuz • Çift Mod", price: 1999 },
+      { id: 4, name: "Logitech G Pro X Superlight 2", cat: "Mouse", spec: "60g • HERO 2", price: 6200 },
+      { id: 5, name: "Logitech G Pro X Superlight 2 DEX", cat: "Mouse", spec: "Ergo • 8KHz", price: 6750 },
+      { id: 6, name: "Razer DeathAdder V3 Pro", cat: "Mouse", spec: "63g • Focus Pro 30K", price: 5600 },
+      { id: 7, name: "Razer Viper V3 Pro", cat: "Mouse", spec: "55g • 8KHz", price: 6900 },
+      { id: 8, name: "Finalmouse UltralightX", cat: "Mouse", spec: "Karbon • Ultra Hafif", price: 13500 },
+      { id: 9, name: "Lamzu Atlantis Mini Pro", cat: "Mouse", spec: "51g • 4K Ready", price: 4600 },
+      { id: 10, name: "WLmouse Beast X Max", cat: "Mouse", spec: "Magnezyum • 8KHz", price: 7800 },
+      { id: 11, name: "Zowie FK2-DW / EC2-CW", cat: "Mouse", spec: "E-Spor • Kablosuz", price: 6400 },
+      { id: 12, name: "Endgame Gear OP1we / OP1 8K", cat: "Mouse", spec: "Düşük Gecikme", price: 4300 },
+
+      { id: 13, name: "SteelSeries Apex 3 TKL", cat: "Klavye", spec: "Sessiz • TKL", price: 3600 },
+      { id: 14, name: "Wooting 60HE+", cat: "Klavye", spec: "Hall Effect • Rapid Trigger", price: 8900 },
+      { id: 15, name: "Wooting 80HE", cat: "Klavye", spec: "8KHz • Lekker Switch", price: 10900 },
+      { id: 16, name: "SteelSeries Apex Pro TKL Gen 3", cat: "Klavye", spec: "OmniPoint 3.0", price: 11200 },
+      { id: 17, name: "Razer Huntsman V3 Pro TKL", cat: "Klavye", spec: "Analog Optical", price: 9600 },
+      { id: 18, name: "Keychron Q1 HE", cat: "Klavye", spec: "Alüminyum • Hall Effect", price: 10400 },
+      { id: 19, name: "DrunkDeer A75 / G65", cat: "Klavye", spec: "Bütçe Rapid Trigger", price: 4400 },
+      { id: 20, name: "Akko MOD007B HE", cat: "Klavye", spec: "Kablosuz • Manyetik", price: 6800 },
+
+      { id: 21, name: "SteelSeries Arctis Nova 1", cat: "Kulaklık", spec: "3.5mm • Hafif", price: 3700 },
+      { id: 22, name: "SteelSeries Arctis Nova Pro Wireless", cat: "Kulaklık", spec: "Çift Batarya • ANC", price: 13600 },
+      { id: 23, name: "HyperX Cloud III", cat: "Kulaklık", spec: "FPS • Net Mikrofon", price: 5600 },
+      { id: 24, name: "Razer BlackShark V2 Pro (2023)", cat: "Kulaklık", spec: "HyperSpeed • E-Spor", price: 7900 },
+      { id: 25, name: "Logitech G Pro X 2 Lightspeed", cat: "Kulaklık", spec: "Graphene Sürücü", price: 10200 },
+      { id: 26, name: "Moondrop Blessing 3", cat: "Kulaklık", spec: "IEM • Hibrit", price: 14800 },
+      { id: 27, name: "Truthear x Crinacle Zero:RED", cat: "Kulaklık", spec: "IEM • F/P", price: 2450 },
+      { id: 28, name: "Simgot EM6L", cat: "Kulaklık", spec: "IEM • Rekabetçi", price: 4700 },
+
+      { id: 29, name: "SteelSeries QcK Large", cat: "Mousepad", spec: "Klasik Kumaş", price: 1250 },
+      { id: 30, name: "Artisan FX Zero Soft", cat: "Mousepad", spec: "Japon Denge Yüzeyi", price: 3800 },
+      { id: 31, name: "Artisan FX Hayate Otsu", cat: "Mousepad", spec: "Hibrit Hız", price: 4100 },
+      { id: 32, name: "Artisan FX Raiden Mid", cat: "Mousepad", spec: "Ultra Hız", price: 4200 },
+      { id: 33, name: "Wallhack (SkyPAD) SP-004", cat: "Mousepad", spec: "Cam Yüzey", price: 6600 },
+      { id: 34, name: "Pulsar Superglide Glass Pad", cat: "Mousepad", spec: "Temperli Cam", price: 5400 },
+      { id: 35, name: "Lethal Gaming Gear Saturn Pro", cat: "Mousepad", spec: "Control • Poron", price: 2900 },
+
+      { id: 36, name: "24\" 60Hz IPS Giriş", cat: "Monitör", spec: "1080p • Ofis/Giriş", price: 3400 },
+      { id: 37, name: "24\" 144Hz/165Hz IPS", cat: "Monitör", spec: "1080p • F/P", price: 5200 },
+      { id: 38, name: "24.5\" 240Hz IPS", cat: "Monitör", spec: "1080p • Rekabetçi", price: 7900 },
+      { id: 39, name: "Zowie XL2566K / XL2566X+", cat: "Monitör", spec: "360Hz/400Hz • DyAc+", price: 24500 },
+      { id: 40, name: "ASUS ROG Swift PG27AQDP", cat: "Monitör", spec: "27\" 480Hz OLED", price: 48500 },
+      { id: 41, name: "ASUS ROG Swift PG248QP", cat: "Monitör", spec: "24.1\" 540Hz TN", price: 54000 },
+      { id: 42, name: "27\" 2K 240Hz QD-OLED", cat: "Monitör", spec: "1440p • HDR", price: 26500 },
+
+      { id: 43, name: "Obsidian Dot PTFE Skatez", cat: "Aksesuar", spec: "40'lı Paket", price: 550 },
+      { id: 44, name: "Cam Dot Skatez Seti", cat: "Aksesuar", spec: "Düşük Sürtünme", price: 690 },
+      { id: 45, name: "Pulsar Supergrip Tape", cat: "Aksesuar", spec: "Kaymaz Kaplama", price: 480 },
+      { id: 46, name: "Zowie Camade II", cat: "Aksesuar", spec: "Kablo Bungee", price: 1450 },
+      { id: 47, name: "FiiO K11 / GameDAC Gen 2", cat: "Aksesuar", spec: "DAC / AMP", price: 4900 }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("cupcake_mega_list") || "[]");
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 2600);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileMenu")?.classList.toggle("hidden");
+    }
+
+    function setCategory(cat) {
+      const sel = document.getElementById("megaCat");
+      if (sel) sel.value = cat;
+      renderMegaCatalog();
+    }
+
+    function renderMegaCatalog() {
+      const q = (document.getElementById("megaSearch")?.value || "").trim().toLowerCase();
+      const cat = document.getElementById("megaCat")?.value || "all";
+      const grid = document.getElementById("megaGrid");
+      const countEl = document.getElementById("catalogCountText");
+      if (countEl) countEl.textContent = `${MEGA_GEAR.length} Model`;
+      if (!grid) return;
+
+      const filtered = MEGA_GEAR.filter(item => {
+        const catOk = cat === "all" || item.cat === cat;
+        const qOk = !q || `${item.name} ${item.cat} ${item.spec}`.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      grid.innerHTML = filtered.map(item => {
+        const url = `https://www.akakce.com/arama/?q=${encodeURIComponent(item.name + " fiyat")}`;
+        return `
+          <div class="rounded-xl bg-bg-surface border border-zinc-800 p-4 flex flex-col justify-between gap-3 hover:border-accent/70 transition-colors">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">${item.cat}</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">${item.name}</h3>
+              <p class="text-xs text-zinc-400 mt-1">${item.spec}</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-zinc-800">
+              <span class="text-xs font-bold text-white">~${item.price.toLocaleString("tr-TR")} TL</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="addToCart(${item.id})" class="px-2.5 py-1.5 rounded-md bg-white text-bg text-[11px] font-bold hover:bg-zinc-200">
+                  Ekle
+                </button>
+                <a href="${url}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-md bg-accent hover:bg-accent-hover text-white text-[11px] font-semibold">
+                  Satıcı →
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("") || `<p class="text-xs text-zinc-400 col-span-full">Filtreye uyan ekipman bulunamadı.</p>`;
+    }
+
+    function saveCart() {
+      localStorage.setItem("cupcake_mega_list", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function addToCart(id) {
+      const item = MEGA_GEAR.find(p => p.id === id);
+      if (!item) return;
+      const found = cart.find(c => c.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ ...item, qty: 1 });
+      saveCart();
+      showToast(`${item.name} listeye eklendi.`);
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      saveCart();
+    }
+
+    function renderCart() {
+      const badge = document.getElementById("cartBadge");
+      const container = document.getElementById("cartItems");
+      const totalEl = document.getElementById("cartTotal");
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      if (badge) badge.textContent = count;
+      if (totalEl) totalEl.textContent = `${total.toLocaleString("tr-TR")} TL`;
+      if (!container) return;
+
+      container.innerHTML = cart.length ? cart.map(i => `
+        <div class="flex items-center justify-between gap-3 bg-bg rounded-lg p-3 border border-zinc-800">
+          <div>
+            <p class="font-semibold text-white text-xs">${i.name}</p>
+            <p class="text-[11px] text-zinc-400">${i.qty} adet • ${(i.price * i.qty).toLocaleString("tr-TR")} TL</p>
+          </div>
+          <button onclick="removeFromCart(${i.id})" class="text-xs text-zinc-400 hover:text-white">Sil</button>
+        </div>
+      `).join("") : `<p class="text-zinc-500 text-xs">Listen şu an boş.</p>`;
+    }
+
+    function openCart() {
+      document.getElementById("cartDrawer")?.classList.remove("translate-x-full");
+      document.getElementById("cartBackdrop")?.classList.remove("hidden");
+    }
+
+    function closeCart() {
+      document.getElementById("cartDrawer")?.classList.add("translate-x-full");
+      document.getElementById("cartBackdrop")?.classList.add("hidden");
+    }
+
+    function copyCartList() {
+      if (!cart.length) return showToast("Önce listeye ürün ekle.");
+      const text = cart.map(i => `- ${i.name} (x${i.qty})`).join("\n");
+      navigator.clipboard?.writeText(`Cupcakexe.gg Ekipman Listesi:\n${text}`);
+      showToast("Liste kopyalandı.");
+    }
+
+    function openSelectedShops() {
+      if (!cart.length) return showToast("Önce listeye ürün ekle.");
+      cart.slice(0, 3).forEach(i => {
+        window.open(`https://www.akakce.com/arama/?q=${encodeURIComponent(i.name + " fiyat")}`, "_blank", "noopener");
+      });
+    }
+
+    function syncPlusUI() {
+      const active = localStorage.getItem("cupcake_plus") === "active";
+      document.getElementById("plusBadge")?.classList.toggle("hidden", !active);
+      const txt = document.getElementById("plusStatusText");
+      if (txt) txt.textContent = active ? "Durum: PLUS AKTİF" : "Durum: Pasif";
+    }
+    if (new URLSearchParams(location.search).get("plus") === "ok") {
+      localStorage.setItem("cupcake_plus", "active");
+    }
+    function openPlusModal() { syncPlusUI(); document.getElementById("plusModal")?.classList.replace("hidden", "flex"); }
+    function closePlusModal() { document.getElementById("plusModal")?.classList.replace("flex", "hidden"); }
+    function goPlusCheckout() { window.open(PLUS_CHECKOUT_URL, "_blank", "noopener"); }
+    function togglePlusLocal() {
+      const next = localStorage.getItem("cupcake_plus") === "active" ? "inactive" : "active";
+      localStorage.setItem("cupcake_plus", next);
+      syncPlusUI();
+    }
+
+    document.getElementById("mobileMenuBtn")?.addEventListener("click", toggleMobileMenu);
+    document.getElementById("cartOpenBtn")?.addEventListener("click", openCart);
+    document.getElementById("cartCloseBtn")?.addEventListener("click", closeCart);
+    document.getElementById("megaSearch")?.addEventListener("input", renderMegaCatalog);
+    document.getElementById("megaCat")?.addEventListener("change", renderMegaCatalog);
+
+    syncPlusUI();
+    renderMegaCatalog();
+    renderCart();
+    if (window.lucide) lucide.createIcons();
+  </script>
+
+  <!-- Firebase Auth -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "BURAYA_API_KEY",
+      authDomain: "BURAYA_AUTH_DOMAIN",
+      projectId: "BURAYA_PROJECT_ID",
+      appId: "BURAYA_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    window.openAuthModal = () => document.getElementById("authModal")?.classList.replace("hidden", "flex");
+    window.closeAuthModal = () => document.getElementById("authModal")?.classList.replace("flex", "hidden");
+
+    window.registerUser = async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value;
+      try {
+        await createUserWithEmailAndPassword(auth, email, pass);
+        alert("Hesap oluşturuldu ve giriş yapıldı!");
+        window.closeAuthModal();
+      } catch (e) {
+        alert("Kayıt hatası: " + e.message);
+      }
+    };
+
+    window.loginUser = async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        alert("Giriş başarılı!");
+        window.closeAuthModal();
+      } catch (e) {
+        alert("Giriş hatası: " + e.message);
+      }
+    };
+
+    window.logoutUser = async () => {
+      await signOut(auth);
+      alert("Çıkış yapıldı.");
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      const btn = document.getElementById("authBtn");
+      const txt = document.getElementById("authStateText");
+      if (user) {
+        if (btn) btn.textContent = user.email.split("@")[0];
+        if (txt) txt.textContent = "Giriş yapıldı: " + user.email;
+      } else {
+        if (btn) btn.textContent = "Giriş / Kayıt";
+        if (txt) txt.textContent = "Oturum açık değil.";
+      }
+    });
+  </script>
+</body>
+</html>
